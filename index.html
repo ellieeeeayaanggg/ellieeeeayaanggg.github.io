@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our 1st Monthsary (⁠ ⁠◜⁠‿⁠◝⁠ ⁠)⁠♡</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pastel-pink: #ffd1dc;
+            --pastel-purple: #e0bbe4;
+            --pastel-blue: #b2cefe;
+            --soft-white: #fffafa;
+            --text-color: #7a5c5c;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, var(--pastel-pink), var(--pastel-purple));
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 182, 193, 0.6);
+            font-size: 20px;
+            animation: float 6s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        #pin-screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .lock-card {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(5px);
+            width: 90%;
+        }
+
+        input[type="text"] {
+            padding: 15px;
+            border-radius: 20px;
+            border: 2px solid var(--pastel-pink);
+            font-size: 20px;
+            text-align: center;
+            width: 80%;
+            margin-top: 20px;
+            outline: none;
+        }
+
+        .btn {
+            background: var(--pastel-pink);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.2s;
+            color: white;
+            font-size: 18px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover { transform: scale(1.05); }
+
+        .section { display: none; padding: 50px 10px; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .card:hover { 
+            border-color: var(--pastel-pink); 
+            transform: translateY(-5px);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            width: 85%;
+            max-width: 450px;
+            padding: 30px;
+            border-radius: 30px;
+            position: relative;
+            max-height: 80vh;
+            overflow-y: auto;
+            text-align: left; 
+            border: 5px solid var(--pastel-purple);
+            animation: popIn 0.3s ease-out;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .final-letter {
+            font-family: 'Dancing Script', cursive;
+            font-size: 22px;
+            line-height: 1.5;
+            text-align: left;
+            white-space: pre-wrap;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="heart-container"></div>
+
+    <div class="container">
+        <div id="pin-screen">
+            <div class="lock-card">
+                <h1 style="font-family: 'Dancing Script';">Haii, babyyy! (⁠ ⁠ꈍ⁠ᴗ⁠ꈍ⁠)</h1>
+                <p>Enter the pass codeee pooo :P</p>
+                <p><small>(format: mmddyyyy)</small></p>
+                <input type="text" id="pin-input" placeholder="••••••••">
+                <br>
+                <button class="btn" onclick="checkPin()">Unlock, Unlock, Unlock</button>
+            </div>
+        </div>
+
+        <div id="reasons-section" class="section">
+            <h2 style="font-family: 'Dancing Script'; font-size: 35px;">10 reasons why i dooo really love you</h2>
+            <div class="grid" id="reasons-grid"></div>
+            <div id="next-to-songs" style="display:none; margin-top: 40px;">
+                <p>r you done reading the 10 reasons po? So dami, ’no? Pero let’s proceed!</p>
+                <button class="btn" onclick="showSongs()">Next ✨</button>
+            </div>
+        </div>
+
+        <div id="songs-section" class="section">
+            <h2 style="font-family: 'Dancing Script'; font-size: 35px;">10 songs for my babyy</h2>
+            <div class="grid" id="songs-grid"></div>
+            <div id="next-to-final" style="display:none; margin-top: 40px;">
+                <p>Did you like reading it po?</p>
+                <button class="btn" onclick="answerYes()">Yes</button>
+                <button class="btn" onclick="answerNo()">No</button>
+            </div>
+        </div>
+
+        <div id="letter-section" class="section">
+            <div class="lock-card">
+                <h1 style="font-family: 'Dancing Script';">Happy 1st Monthsary, babyy!</h1>
+                <div class="final-letter" id="final-letter-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal" class="modal" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div id="modal-body"></div>
+            <button class="btn" style="width:100%" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        const MONTHSARY_DATE = "03172026"; 
+
+        const reasons = [
+            "You make me laugh kahit bad day ko na", "You listen to me kahit paulit-ulit", "You always support me", "You’re caring in little ways",
+            "You’re honest and trustworthy", "You accept me with all my flaws", "You make me feel loved in your own way", "You’re my safe place",
+            "You make ordinary days feel like special ones", "Just being YOU"
+        ];
+
+        const reasonDetails = [
+            "Kahit stress na me o super pagod o kahit bad mood na, kapag nagte-text ka o nakikita lang kita, biglang nagiging magaan yung pakiramdam ko. Yung simpleng tawa mo lang, parang medicine na siya sa akin, nakaka-boost ng mood ko sa super natural na paraan. Kaya nga napapasabi na sila Lhanz na “kapag sa atin badtrip, pero kapag kay gamaya good mood na siya” HSUWHAHAHAHA",
+            "Lagi u nakikinig sa mga kwento ko, kahit ilang ulit ko na sinasabi. Ramdam ko na nakakaintindi ka at walang judgement, at super comforting na maramdaman yun.",
+            "Sa school, sa plans ko sa life, at sa dreams ko, lagi kang nandiyan to encourage me. Ramdam ko na hindi mo lang sinasabi, pero pinaparamdam mo na handa kang samahan ako sa kahit anong journey.",
+            "Yung simpleng tanong mo lang kung kumain na ba ako or kung okay lang ako, ang sweet na para sa akin. I realize na sa mga maliliit na bagay na ‘to, sobrang effort mo at pinaparamdam mo na mahal mo ako.",
+            "I know naman na puwede akong mag-open sa’yo ng kahit anong topic—maliit man ’yan o malaking problema. Feel ko na safe ako sa’yo, at yun yung pinaka-important sa relationship natin.",
+            "Kahit may kakulangan ako, alam ko na hindi mo ako pine-press o minumura (kasi bad yun). Mahal mo pa rin ako as i am, at sobrang nakaka-comfort na malaman na hindi ko kailangang baguhin ang sarili ko para lang mahalin.",
+            "Yung mga simple gestures, messages, at kahit silence na moments natin, feel ko na mahal mo ako. Hindi mo kailangan maging perfect para iparamdam yun, sapat na yung pagiging genuine mo.",
+            "Sa gitna ng stress, problema, o kahit uncertainty sa buhay, kapag kasama kita, parang safe ako. Parang kahit ano pa man ang mangyari, may tao akong masasandalan, at sobrang thankful ako na ikaw yun.",
+            "Kahit walang plano, kahit simpleng kwentuhan o lakad lang, kapag kasama ka, parang magic. Yung mga moments na minsan nakakalito o nakakapagod, biglang nagiging memorable at masaya kasi kasama kita.",
+            "Hindi mo kailangang magpanggap o maging iba para mahalin kita. Ang pagiging genuine mo, yung way mo mag-react sa simple at ordinaryong bagay, yung tawa mo, at yung paraan mo magmahal, lahat yun ang dahilan kung bakit sobra kitang minamahal."
+        ];
+
+        const songs = [
+            "Yakapsule - Rob Deniel", "Glue Song - beabadoobee", "Miss Miss - Rob Deniel", "love - wave to earth", 
+            "Ikaw pa rin ang pipiliin ko - Cup of Joe", "bad - wave to earth", "Sila - SUD", 
+            "Best Part - Daniel Caesar", "Palagi - Tj Monterde", "Daylight - Taylor Swift"
+        ];
+
+        const lyrics = [
+            "<strong>“Sa tuwing nalulungkot, yakap mo ang sagot sa kamalasan, yakapsule, yakapsule”</strong><br><br>Kapag pagod ako sa lahat, school, life, o kahit anong problema—ikaw agad yung hinahanap ko. Kasi sa’yo ko nararamdaman yung peace na parang wala nang ibang makakapagbigay. Yung yakap mo, hindi lang siya basta yakap… parang pinaparamdam mo na magiging okay din ang lahat. Sa’yo, natutunan ko na kahit gaano kahirap ang araw, may pahinga akong babalikan—and that’s you.",
+            "<strong>“I′ve never known someone like you, Tangled in love, stuck by you, from the glue. Don't forget to kiss me or else you′ll have to miss me, I guess I'm stuck forever by the glue, oh, and you”</strong><br><br>Parang ikaw yung “glue” na nagho-hold sa akin together. Kahit minsan magulo utak ko (palagi naman) o pagod na ako, ikaw yung nagpapagaan ng pakiramdam ko without even trying. Ang gaan lang kapag kasama kita, parang everything just fits naturally. Hindi pilit, hindi complicated—basta ikaw at ako, okay na ang lahat.",
+            "<strong>“Oh, magkita na tayo, please? Palagi kang nami-miss. Baby, ikaw lang talaga Ang nami-miss ko sa tuwi-tuwina”</strong><br><br>Nakakatawa kasi kahit kakakita lang natin, nami-miss pa rin kita kaagad. Parang kulang yung araw ko kapag wala ka. Hindi ko ma-explain pero iba yung feeling kapag ikaw—parang hinahanap ka talaga ng puso ko. Kahit simpleng presence mo lang, sobrang big deal na sa akin, kasi ikaw yung nagbibigay ng kulay sa ordinaryong araw ko.",
+            "<strong>Full lyrics ng love, korean kasi :P</strong><br><br>Yung love na nararamdaman ko sa’yo, hindi siya loud or dramatic, pero deep at totoo. Parang tahimik pero siguradong nandiyan, steady lang. Kahit walang grand gestures, ramdam ko na mahal mo ako, at ganoon din ako sa’yo. It’s the kind of love na hindi kailangang ipilit, kasi kusang dumadaloy.",
+            "<strong>“Ikaw pa rin ang pipiliin ko”</strong><br><br>Sa dami ng choices sa mundo, ikaw pa rin talaga. Hindi dahil wala nang iba, pero dahil ikaw yung gusto ko—ng buo, walang duda. Kahit may challenges, kahit minsan mahirap, hindi nagbabago yung decision ko na piliin ka araw-araw. Hindi siya napipilitan, hindi rin siya complicated. Natural lang na ikaw yung pipiliin ko, palagi.",
+            "<strong>“How could my day be bad when I'm with you? You're the only one who makes me laugh. So how can my day be bad? It's a day for you, oh, babe”</strong><br><br>Kahit gaano pa ka-stressful o ka-bad yung araw ko, nag-iiba lahat kapag kasama kita. Parang nawawala yung bigat at napapalitan ng saya—lalo na kapag napapatawa mo ako sa simpleng paraan lang. Ikaw yung dahilan kung bakit nagiging okay ulit ang lahat, kahit hindi naman naging okay yung buong araw ko.",
+            "<strong>“Walang sagot sa tanong kung bakit ka mahalaga walang papantay sa'yo maging sino man sila.”</strong><br><br>Hindi kailangang ipaliwanag kung bakit ka mahalaga, kasi kahit anong salita pa ang gamitin, parang kulang pa rin para ma-express kung gaano ka ka-special. Hindi man siya madaling i-explain, ramdam ko naman kung gaano ka ka-importante sa ’kin. Sa dami ng tao sa mundo, walang papantay sa’yo, dahil iba ka sa lahat. ikaw yung tipong hindi kayang palitan ng kahit sino, at ikaw lang yung gusto ko piliin araw-araw.",
+            "<strong>“If life is a movie, then you're the best part, oh. You're the best part, ooh”</strong><br><br>Kung iisipin ko yung buhay ko na parang isang pelikula, ikaw talaga yung pinaka-favorite kong part—yung hindi ko pagsasawaan ulit-ulitin. Kahit may sad scenes o boring moments, nagiging worth it lahat kasi nandiyan ka. Ikaw yung nagbibigay ng meaning sa buong story ko.",
+            "<strong>“Sa huli, palagi. Babalik pa rin sa yakap mo. Mahal, sa huli, palagi. Pipiliin kong maging sa ′yo. Ulit-ulitin man. Nais kong malaman mong iyo ako palagi”</strong><br><br>Sa lahat ng pwedeng mangyari at sa dami ng pwedeng magbago, ikaw pa rin yung babalikan ko—palagi. Kasi sa’yo ko nararamdaman yung peace at comfort na hindi ko makita sa iba. Hindi lang basta pagmamahal yung nararamdaman ko, kundi yung certainty na kahit ulit-ulitin pa yung lahat, ikaw at ikaw pa rin ang pipiliin ko.",
+            "<strong>“I don't wanna look at anything else now that I saw you I don't wanna think of anything else now that I thought of you”</strong><br><br>Simula nung nakilala kita, parang wala na akong gustong hanapin pa sa iba. Ikaw na yung naging standard ko ng happiness at love. Kahit anong makita ko o maranasan ko, ikaw pa rin yung gusto kong balikan at isipin. Parang sa dami ng choices sa mundo, ikaw yung nag-stick sa puso ko—at hindi ko na gustong tumingin pa sa iba, kasi sapat ka na para sa akin."
+        ];
+
+        let reasonsClicked = new Set();
+        let songsClicked = new Set();
+
+        function createHearts() {
+            const container = document.getElementById('heart-container');
+            for(let i=0; i<20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(heart);
+            }
+        }
+        createHearts();
+
+        function checkPin() {
+            const input = document.getElementById('pin-input').value;
+            if(input === MONTHSARY_DATE) {
+                document.getElementById('pin-screen').style.display = 'none';
+                document.getElementById('reasons-section').style.display = 'block';
+                loadReasons();
+            } else {
+                alert("Aaah? So, hindi mo alam monthsary natin? 😒");
+            }
+        }
+
+        function loadReasons() {
+            const grid = document.getElementById('reasons-grid');
+            if(grid.innerHTML !== "") return;
+            reasons.forEach((r, i) => {
+                const emoji = (Math.floor(i / 2) % 2 === 0) ? "🧸" : "🐻";
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `<h2 style="margin:0; font-size: 35px;">${emoji}</h2><p style="font-size:14px; margin-top:10px;">${r}</p>`;
+                card.onclick = () => openModal(reasonDetails[i], 'reason', i);
+                grid.appendChild(card);
+            });
+        }
+
+        function showSongs() {
+            document.getElementById('reasons-section').style.display = 'none';
+            document.getElementById('songs-section').style.display = 'block';
+            const grid = document.getElementById('songs-grid');
+            if(grid.innerHTML !== "") return;
+            songs.forEach((s, i) => {
+                const emoji = (Math.floor(i / 2) % 2 === 0) ? "🧸" : "🐻";
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `<h2 style="margin:0; font-size: 35px;">${emoji}</h2><p style="font-size:14px; margin-top:10px;">${s}</p>`;
+                card.onclick = () => openModal(lyrics[i], 'song', i);
+                grid.appendChild(card);
+            });
+        }
+
+        function openModal(text, type, index) {
+            const modal = document.getElementById('modal');
+            const body = document.getElementById('modal-body');
+            body.innerHTML = `<p style="font-size: 1rem; color: #7a5c5c; line-height:1.6;">${text}</p>`;
+            modal.style.display = 'flex';
+            
+            if(type === 'reason') {
+                reasonsClicked.add(index);
+                if(reasonsClicked.size === 10) document.getElementById('next-to-songs').style.display = 'block';
+            } else {
+                songsClicked.add(index);
+                if(songsClicked.size === 10) document.getElementById('next-to-final').style.display = 'block';
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        function answerYes() {
+            alert("Hindi pa? Don't worry, may susunod pa po ’yan, super dami kasi talaga niyan :P");
+        }
+
+        function answerNo() {
+            alert("Hindi pa rin? Pero okay lang ’yan, ansabeh q nga po may susunod p yhan 🤗");
+            document.getElementById('songs-section').style.display = 'none';
+            document.getElementById('letter-section').style.display = 'block';
+            document.getElementById('final-letter-content').innerText = `Haiiii lalove ko,\n\nHappy 1st monthsary po sa atin ! Parang kailan lang ’no? Ngayon, isang buwan na tayong magkasama (hindi lang iaang buwan, ilang buwan na kamo), at bawat araw, mas lalo kitang nakikilala at minamahal. Grabe, i still can’t believe kung gaano me ka-blessed na may partner me na tulad mo—yung type na kahit simpleng moments lang, parang special na event kapag kasama kita. \n\nSalamat sa pagiging ikaw. Sa mga tawa mo, sa mga simpleng jokes mo na napipikon ako 🤗, sa mga yakap mo na super comforting, at sa paraan mo na palaging nagpapangiti sa akin kahit sa simpleng araw. You know ba? Kahit na minsan may kaunting tampuhan o misunderstanding, natututo me na mas maging patient at mas mahalin ka ng buong puso, kasi alam kong worth it lahat ng iyon.\n\nSuper saya ko na may taong nagmamalasakit sa akin sa ganitong paraan, na handang makinig, sumuporta, at gumawa ng effort para sa atin. I love the way na kahit sa simpleng texts o usap lang, ramdam ko na mahal mo ako, at kahit sa maliliit na bagay, pinaparamdam mo na special ako. Every little memory natin, mga tawanan, mga inside jokes, mga simpleng lakad (otw sa marikina yarnch?), lahat ng ‘yan, sobrang priceless para sa akin.\n\nI can’t wait sa mga susunod pa nating adventures, sa mga plans natin na simple man o exciting, at sa mga future moments na makakasama kita. I want u to know na sa bawat araw, i’m thankful for you, for us, at sa love na binibigay natin sa isa’t isa. Happy 1st monthsary po ulit, babyy. Me so excited sa next chapter natin, sa mas marami pang memories at happy moments kasama ka.\n\nForever yours,\nRove :P`;
+        }
+    </script>
+</body>
